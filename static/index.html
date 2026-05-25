@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D-ROCS | Home</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/theme.js" defer></script>
+</head>
+<body class="landing-body">
+  <main class="landing-shell">
+    <header class="topbar reveal-up">
+      <div class="brand-mark">
+        <span class="brand-orb"></span>
+        <div>
+          <p class="eyebrow compact">D-ROCS Platform</p>
+          <h2>Deep Redundancy-Optimized Cloud Storage</h2>
+        </div>
+      </div>
+      <nav id="topbar-actions" class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">Theme</button>
+        <a class="ghost-link" href="/auth">Login</a>
+        <a class="primary-link" href="/auth">Get Started</a>
+      </nav>
+    </header>
+
+    <section class="landing-hero">
+      <div class="landing-copy">
+        <p class="eyebrow reveal-up">Cloud Storage Reimagined</p>
+        <h1 class="hero-title reveal-up delay-1">Store less. Keep more. Recover fast.</h1>
+        <p class="hero-summary reveal-up delay-2">
+          D-ROCS combines content-aware chunk deduplication, logical reference management, and adaptive
+          redundancy control in one web-based cloud storage prototype.
+        </p>
+        <div id="hero-cta" class="hero-cta reveal-up delay-3">
+          <a class="primary-link big-link" href="/auth">Login / Sign Up</a>
+          <a class="ghost-link big-link" href="/dashboard">Open Dashboard</a>
+        </div>
+      </div>
+
+      <div class="hero-stage reveal-up delay-2">
+        <article class="floating-card card-a">
+          <p class="metric-kicker">Dedup Ratio</p>
+          <h3 data-counter="3.1">0.0x</h3>
+          <span>Chunk-level reuse from overlapping content</span>
+        </article>
+        <article class="floating-card card-b">
+          <p class="metric-kicker">Storage Saved</p>
+          <h3 data-counter="58">0%</h3>
+          <span>Reduction compared with naive storage</span>
+        </article>
+        <article class="floating-card card-c">
+          <p class="metric-kicker">Adaptive Redundancy</p>
+          <h3>Dynamic</h3>
+          <span>Importance and access frequency drive protection</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="feature-strip">
+      <article class="feature-tile reveal-up">
+        <h3>Separate Pages</h3>
+        <p>Home for overview, Auth for access, Dashboard for file operations and insights.</p>
+      </article>
+      <article class="feature-tile reveal-up delay-1">
+        <h3>Interactive UI</h3>
+        <p>Animated cards, counters, hover motion, and guided transitions make the demo easier to explain.</p>
+      </article>
+      <article class="feature-tile reveal-up delay-2">
+        <h3>Connected Flow</h3>
+        <p>Each page hands off clearly to the next step so the user journey feels coherent and product-like.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/landing.js"></script>
+</body>
+</html>

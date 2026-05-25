@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D-ROCS | Authentication</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/theme.js" defer></script>
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-layout">
+      <div class="auth-copy reveal-up">
+        <button class="theme-toggle inline-theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">Theme</button>
+        <a class="ghost-link inline-link" href="/">Back to Home</a>
+        <p class="eyebrow">Secure Workspace Access</p>
+        <h1>Enter your personal D-ROCS storage workspace.</h1>
+        <p>
+          Sign in to manage your own files, inspect chunk-level reuse, and test adaptive redundancy behavior.
+        </p>
+        <div class="auth-points">
+          <div class="auth-point">
+            <span class="point-dot"></span>
+            <span>User-scoped dashboards</span>
+          </div>
+          <div class="auth-point">
+            <span class="point-dot"></span>
+            <span>Protected upload, download, and delete actions</span>
+          </div>
+          <div class="auth-point">
+            <span class="point-dot"></span>
+            <span>Deduplication remains active behind the scenes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card reveal-up delay-1">
+        <div class="auth-toggle">
+          <button id="show-login" class="secondary-button active-toggle" type="button">Login</button>
+          <button id="show-signup" class="secondary-button" type="button">Sign Up</button>
+        </div>
+
+        <form id="login-form" class="upload-card">
+          <label class="field">
+            <span>Username or Email</span>
+            <input type="text" name="identifier" autocomplete="username" minlength="3" maxlength="254" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="current-password" minlength="6" maxlength="128" required>
+          </label>
+          <button type="submit">Login to Dashboard</button>
+          <button id="show-forgot" class="secondary-button" type="button">Forgot Password?</button>
+        </form>
+
+        <form id="signup-form" class="upload-card hidden">
+          <label class="field">
+            <span>Username</span>
+            <input type="text" name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]+" required>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="new-password" minlength="6" maxlength="128" required>
+          </label>
+          <button type="submit">Create Account</button>
+        </form>
+
+        <form id="forgot-form" class="upload-card hidden">
+          <label class="field">
+            <span>Account Email</span>
+            <input type="email" name="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <button type="submit">Send Reset Link</button>
+          <button id="back-to-login" class="secondary-button" type="button">Back to Login</button>
+          <p id="reset-link-preview" class="status"></p>
+        </form>
+
+        <p id="status" class="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/auth.js"></script>
+</body>
+</html>

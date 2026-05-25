@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D-ROCS | Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/theme.js" defer></script>
+</head>
+<body class="dashboard-body">
+  <main class="shell dashboard-shell">
+    <section class="hero dashboard-hero">
+      <div class="hero-copy reveal-up">
+        <p class="eyebrow">D-ROCS Dashboard</p>
+        <h1>Your adaptive deduplication workspace</h1>
+        <p class="lede">
+          Upload files, inspect chunk reuse, monitor storage efficiency, and manage user-owned cloud objects
+          from one connected interface.
+        </p>
+      </div>
+      <div class="hero-panel reveal-up delay-1">
+        <section id="user-panel" class="upload-card">
+          <div class="user-banner">
+            <div>
+              <p class="eyebrow compact">Current Workspace</p>
+              <h3 id="current-user">Guest</h3>
+            </div>
+            <div class="toolbar-actions">
+              <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">Theme</button>
+              <a class="ghost-link inline-link" href="/">Home</a>
+              <a class="ghost-link inline-link" href="/auth">Auth</a>
+              <button id="logout-button" class="secondary-button" type="button">Logout</button>
+            </div>
+          </div>
+          <form id="upload-form" class="upload-card">
+            <label class="field">
+              <span>Select file</span>
+              <input type="file" name="file" required>
+            </label>
+            <label class="field">
+              <span>Importance</span>
+              <select name="importance">
+                <option value="normal">Normal</option>
+                <option value="low">Low</option>
+                <option value="high">High</option>
+                <option value="critical">Critical</option>
+              </select>
+            </label>
+            <button type="submit">Upload and Optimize</button>
+          </form>
+          <p id="status" class="status"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="metrics reveal-up delay-1">
+      <article class="metric-card interactive-card">
+        <p>Total Files</p>
+        <h2 id="file-count">0</h2>
+      </article>
+      <article class="metric-card interactive-card">
+        <p>Logical Size</p>
+        <h2 id="logical-size">0 B</h2>
+      </article>
+      <article class="metric-card interactive-card">
+        <p>Physical Size</p>
+        <h2 id="physical-size">0 B</h2>
+      </article>
+      <article class="metric-card interactive-card">
+        <p>Saved Space</p>
+        <h2 id="saved-size">0 B</h2>
+      </article>
+      <article class="metric-card interactive-card">
+        <p>Dedup Ratio</p>
+        <h2 id="dedup-ratio">1.00x</h2>
+      </article>
+      <article class="metric-card interactive-card">
+        <p>Avg. Redundancy</p>
+        <h2 id="avg-redundancy">0</h2>
+      </article>
+    </section>
+
+    <section class="table-card reveal-up delay-1">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Cloud Import</p>
+          <h3>Multi-Cloud Object Browser</h3>
+        </div>
+      </div>
+      <div class="cloud-layout">
+        <form id="cloud-form" class="cloud-form">
+          <label class="field">
+            <span>Cloud Provider</span>
+            <select name="provider" id="cloud-provider" required>
+              <option value="aws-s3">AWS S3</option>
+              <option value="azure-blob">Azure Blob Storage</option>
+              <option value="google-gcs">Google Cloud Storage</option>
+              <option value="google-drive">Google Drive</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>AWS Region</span>
+            <input type="text" name="region" placeholder="ap-south-1" required>
+          </label>
+          <label class="field">
+            <span>Bucket / Container</span>
+            <input type="text" name="bucket" placeholder="my-documents-bucket">
+          </label>
+          <label class="field">
+            <span>Prefix / Folder ID (optional)</span>
+            <input type="text" name="prefix" placeholder="users/archive/">
+          </label>
+          <label class="field">
+            <span>Access Key / Account Name</span>
+            <input type="text" name="accessKeyId" autocomplete="off" required>
+          </label>
+          <label class="field">
+            <span>Secret / Account Key</span>
+            <input type="password" name="secretAccessKey" autocomplete="off" required>
+          </label>
+          <label class="field">
+            <span>Session Token / Connection String / Drive Token</span>
+            <input type="password" name="sessionToken" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Service Account JSON (for GCS)</span>
+            <textarea name="serviceAccountJson" rows="6" placeholder='{"type":"service_account", ...}'></textarea>
+          </label>
+          <button type="submit">Browse Cloud Files</button>
+          <p id="cloud-status" class="status"></p>
+        </form>
+
+        <div class="cloud-results">
+          <div class="cloud-results-head">
+            <p class="eyebrow compact">Remote Objects</p>
+            <p id="cloud-summary" class="status pending">Connect a bucket to browse available cloud files.</p>
+          </div>
+          <div class="cloud-actions">
+            <button id="cloud-select-all" class="secondary-button" type="button">Select All</button>
+            <button id="cloud-import-selected" class="secondary-button" type="button">Import Selected</button>
+          </div>
+          <div id="cloud-objects" class="cloud-empty">
+            No cloud objects loaded yet.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-card reveal-up delay-2">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Stored Objects</p>
+          <h3>Logical Files and Deduplication Metadata</h3>
+        </div>
+        <button id="refresh-button" class="secondary-button" type="button">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Size</th>
+              <th>Chunks</th>
+              <th>Duplicate Chunks</th>
+              <th>Importance</th>
+              <th>Redundancy</th>
+              <th>Accesses</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="files-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="detail-card reveal-up delay-3">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">File Explorer</p>
+          <h3>Chunk-Level Detail</h3>
+        </div>
+      </div>
+      <div id="file-detail" class="detail-empty">
+        Select a file from the table to inspect chunk reuse, reference counts, and redundancy metadata.
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

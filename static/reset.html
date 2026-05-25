@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D-ROCS | Reset Password</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/theme.js" defer></script>
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-layout">
+      <div class="auth-copy reveal-up">
+        <button class="theme-toggle inline-theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">Theme</button>
+        <a class="ghost-link inline-link" href="/auth">Back to Auth</a>
+        <p class="eyebrow">Password Recovery</p>
+        <h1>Create a new password and return to your workspace.</h1>
+        <p>
+          Reset tokens are time-limited for security. If the link expires, request a fresh one from the forgot-password form.
+        </p>
+      </div>
+
+      <div class="auth-card reveal-up delay-1">
+        <form id="reset-form" class="upload-card">
+          <label class="field">
+            <span>New Password</span>
+            <input type="password" name="password" autocomplete="new-password" minlength="6" maxlength="128" required>
+          </label>
+          <button type="submit">Reset Password</button>
+        </form>
+        <p id="status" class="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/reset.js"></script>
+</body>
+</html>
